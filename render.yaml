@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: fecularia-conquista-app
+    env: node
+    plan: free
+    buildCommand: |
+      corepack enable
+      pnpm install --frozen-lockfile
+      pnpm run build
+    startCommand: pnpm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Segredos / integrações (preencher no painel do Render)
+      - key: GOOGLE_SHEETS_CREDENTIALS
+        sync: false
+      - key: GOOGLE_SHEETS_SPREADSHEET_ID
+        value: 1vaJISZ0ClGdg2LHqB0gcsJyCduicUwBjaIRH7kyY_YA
+      - key: GOOGLE_SHEETS_SHEET_NAME
+        value: 4° SEMANA FEVEREIRO 2026
+      - key: JWT_SECRET
+        sync: false
+      # Se você usar login OAuth nesta aplicação, configure também:
+      - key: VITE_OAUTH_PORTAL_URL
+        sync: false
+      - key: VITE_APP_ID
+        sync: false
